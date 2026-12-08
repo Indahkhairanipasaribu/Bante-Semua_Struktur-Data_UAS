@@ -101,3 +101,27 @@ void inisialisasiData() {
     graf.urutkanTetangga();
 }
 
+
+void menuSorting() {
+    judul("1. URUTKAN DAFTAR PAKET");
+    cout << "  1. Kategori (A-Z), lalu biaya termurah -> termahal\n"
+         << "  2. Kategori (A-Z), lalu biaya termahal -> termurah\n"
+         << "  3. Biaya termurah -> termahal (semua kategori)\n"
+         << "  4. Biaya termahal -> termurah (semua kategori)\n"
+         << "  0. Kembali\n";
+    int pil = bacaInt("Pilih: ", 0, 4);
+    if (pil == 0) return;
+
+    vector<Paket> salinan = daftarPaket;
+    switch (pil) {
+        case 1: mergeSort(salinan, [](const Paket &a, const Paket &b) {
+                    if (a.kategori != b.kategori) return a.kategori < b.kategori;
+                    return a.biaya < b.biaya; }); break;
+        case 2: mergeSort(salinan, [](const Paket &a, const Paket &b) {
+                    if (a.kategori != b.kategori) return a.kategori < b.kategori;
+                    return a.biaya > b.biaya; }); break;
+        case 3: mergeSort(salinan, [](const Paket &a, const Paket &b) { return a.biaya < b.biaya; }); break;
+        case 4: mergeSort(salinan, [](const Paket &a, const Paket &b) { return a.biaya > b.biaya; }); break;
+    }
+    tampilTabel(salinan);
+}
