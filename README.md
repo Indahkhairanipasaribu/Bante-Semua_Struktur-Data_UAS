@@ -22,4 +22,4 @@ Dalam pengembangannya, aplikasi ini menerapkan berbagai konsep Struktur Data dan
 
 ## Video Presentasi
 
-**Link YouTube:** [Tempel link video presentasi di sini]
+**Link YouTube:** \
