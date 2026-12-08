@@ -59,16 +59,4 @@ void judul(const string &t) {
     garis('=');
 }
 
-void tampilTabel(const vector<Paket> &data) {
-    if (data.empty()) { cout << "  (Tidak ada data)\n"; return; }
-    garis();
-    cout << left << setw(6) << "ID" << setw(32) << "Nama Barang"
-         << setw(14) << "Kategori" << right << setw(16) << "Biaya Dasar" << "\n";
-    garis();
-    for (const Paket &p : data) {
-        cout << left << setw(6) << p.id << setw(32) << p.nama
-             << setw(14) << p.kategori << right << setw(16) << formatRupiah(p.biaya) << "\n";
-    }
-    garis();
-    cout << "  Total: " << data.size() << " paket\n";
-}
+
