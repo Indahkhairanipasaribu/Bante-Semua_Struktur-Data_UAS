@@ -267,3 +267,25 @@ void menuManifest() {
         }
     }
 }
+
+void menuTraversal() {
+    judul("5. SIMULASI PENELUSURAN JARINGAN CABANG");
+    vector<int> level;
+    vector<int> b = graf.bfs(0, level);
+    vector<int> d = graf.dfs(0);
+
+    cout << "  Aturan: tetangga dikunjungi berurutan dari nomor simpul terkecil.\n\n";
+    cout << "  BFS (jangkauan terdekat per tahap):\n    ";
+    tampilJalur(b);
+    cout << "\n";
+    int maxLvl = 0;
+    for (int x : level) maxLvl = max(maxLvl, x);
+    for (int l = 0; l <= maxLvl; l++) {
+        cout << "    Tahap " << l << ": ";
+        for (int v : b) if (level[v] == l) cout << v << " ";
+        cout << "\n";
+    }
+    cout << "\n  DFS (penelusuran jalur mendalam):\n    ";
+    tampilJalur(d);
+    cout << "\n";
+}
