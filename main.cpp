@@ -19,4 +19,25 @@ const string NAMA_KOTA[JUMLAH_KOTA] = {
 
 vector<Paket> daftarPaket;
 HashTable<Paket> hashPaket(31);
+HashTable<Transaksi> hashTransaksi(31);
+vector<string> urutanTransaksi;
+Manifest manifest;
+Graph graf(JUMLAH_KOTA);
+int counterTransaksi = 0;
 
+string bacaBaris(const string &prompt) {
+    cout << prompt;
+    string s;
+    if (!getline(cin, s)) { cout << "\nInput selesai. Keluar.\n"; exit(0); }
+    return s;
+}
+
+int bacaInt(const string &prompt, int minV, int maxV) {
+    while (true) {
+        string s = bacaBaris(prompt);
+        stringstream ss(s);
+        int x; char sisa;
+        if ((ss >> x) && !(ss >> sisa) && x >= minV && x <= maxV) return x;
+        cout << "  [!] Input tidak valid. Masukkan angka " << minV << " - " << maxV << ".\n";
+    }
+}
