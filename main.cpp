@@ -41,3 +41,34 @@ int bacaInt(const string &prompt, int minV, int maxV) {
         cout << "  [!] Input tidak valid. Masukkan angka " << minV << " - " << maxV << ".\n";
     }
 }
+long long bacaLL(const string &prompt) {
+    while (true) {
+        string s = bacaBaris(prompt);
+        stringstream ss(s);
+        long long x; char sisa;
+        if ((ss >> x) && !(ss >> sisa) && x >= 0) return x;
+        cout << "  [!] Masukkan angka bulat >= 0.\n";
+    }
+}
+
+void garis(char c = '-', int n = 82) { cout << string(n, c) << "\n"; }
+
+void judul(const string &t) {
+    cout << "\n"; garis('=');
+    cout << "  " << t << "\n";
+    garis('=');
+}
+
+void tampilTabel(const vector<Paket> &data) {
+    if (data.empty()) { cout << "  (Tidak ada data)\n"; return; }
+    garis();
+    cout << left << setw(6) << "ID" << setw(32) << "Nama Barang"
+         << setw(14) << "Kategori" << right << setw(16) << "Biaya Dasar" << "\n";
+    garis();
+    for (const Paket &p : data) {
+        cout << left << setw(6) << p.id << setw(32) << p.nama
+             << setw(14) << p.kategori << right << setw(16) << formatRupiah(p.biaya) << "\n";
+    }
+    garis();
+    cout << "  Total: " << data.size() << " paket\n";
+}
