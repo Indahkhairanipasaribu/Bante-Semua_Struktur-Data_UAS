@@ -166,3 +166,55 @@ void menuSearching() {
         tampilTabel(binarySearchRentang(terurut, mn, mx));
     }
 }
+void tampilManifest() {
+    judul("MANIFEST / MUATAN KURIR");
+    if (manifest.kosong()) { cout << "  Manifest masih kosong.\n"; return; }
+    tampilTabel(manifest.semua());
+    cout << "  Kapasitas: " << manifest.size() << "/" << Manifest::KAPASITAS
+         << "   Total biaya dasar: " << formatRupiah(manifest.totalBiaya()) << "\n";
+}
+
+void tampilTransaksi(const Transaksi &t) {
+    garis('=');
+    cout << "  DETAIL TRANSAKSI " << t.idTransaksi << "\n";
+    garis('=');
+    cout << "  Tujuan        : Titik " << t.tujuan << " (" << NAMA_KOTA[t.tujuan] << ")\n"
+         << "  Rute          : " << t.rute << "\n"
+         << "  Jarak         : " << t.jarakKm << " km\n";
+    tampilTabel(t.daftarPaket);
+    cout << "  Biaya paket   : " << formatRupiah(t.biayaPaket) << "\n"
+         << "  Ongkos rute   : " << formatRupiah(t.ongkosRute) << "  (" << t.jarakKm << " km x "
+         << formatRupiah(TARIF_PER_KM) << ")\n"
+         << "  TOTAL BAYAR   : " << formatRupiah(t.total) << "\n";
+    garis('=');
+}
+
+void prosesPengiriman() {
+    if (manifest.kosong()) { cout << "  [!] Manifest kosong, tambahkan paket dulu.\n"; return; }
+    cout << "  Kota tujuan (0-9):\n";
+    for (int i = 1; i < JUMLAH_KOTA; i++) cout << "    " << i << " = " << NAMA_KOTA[i] << "\n";
+    int tujuan = bacaInt("Pilih kota tujuan (1-9): ", 1, 9);
+
+    vector<int> dist, parent;
+    graf.dijkstra(0, dist, parent);
+    vector<int> jalur = Graph::bangunJalur(parent, tujuan);
+
+    Transaksi t;
+    char buf[16];
+    snprintf(buf, sizeof(buf), "TRX-%03d", ++counterTransaksi);
+    t.idTransaksi = buf;
+    t.daftarPaket = manifest.semua();
+    t.tujuan = tujuan;
+    t.jarakKm = dist[tujuan];
+    t.rute = jalurKeString(jalur);
+    t.biayaPaket = manifest.totalBiaya();
+    t.ongkosRute = (long long)dist[tujuan] * TARIF_PER_KM;
+    t.total = t.biayaPaket + t.ongkosRute;
+
+    hashTransaksi.insert(t.idTransaksi, t);
+    urutanTransaksi.push_back(t.idTransaksi);
+    manifest.kosongkan();
+
+    cout << "\n  Pengiriman berhasil diproses!\n";
+    tampilTransaksi(t);
+}
