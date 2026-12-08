@@ -79,3 +79,25 @@ void tampilJalur(const vector<int> &jalur) {
         if (i + 1 < jalur.size()) cout << " -> ";
     }
 }
+
+string jalurKeString(const vector<int> &jalur) {
+    string s;
+    for (size_t i = 0; i < jalur.size(); i++) {
+        s += to_string(jalur[i]);
+        if (i + 1 < jalur.size()) s += " -> ";
+    }
+    return s;
+}
+
+void inisialisasiData() {
+    daftarPaket = muatDataPaket();
+    for (const Paket &p : daftarPaket) hashPaket.insert(to_string(p.id), p);
+
+    int e[][3] = {
+        {0,1,4},{0,2,6},{0,3,5},{1,4,7},{1,5,3},{2,3,2},{2,6,8},{3,5,6},
+        {3,6,4},{4,7,5},{4,8,9},{5,7,4},{5,9,10},{6,9,3},{7,8,2},{8,9,6}
+    };
+    for (auto &x : e) graf.tambahEdge(x[0], x[1], x[2]);
+    graf.urutkanTetangga();
+}
+
