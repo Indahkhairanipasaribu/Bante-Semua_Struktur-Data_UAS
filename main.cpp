@@ -289,3 +289,50 @@ void menuTraversal() {
     tampilJalur(d);
     cout << "\n";
 }
+
+void menuShortestPath() {
+    judul("6. RUTE TERPENDEK & ONGKOS KIRIM (DIJKSTRA)");
+    int tujuan = bacaInt("Kota tujuan (1-9): ", 1, 9);
+    vector<int> dist, parent;
+    graf.dijkstra(0, dist, parent);
+    vector<int> jalur = Graph::bangunJalur(parent, tujuan);
+    cout << "\n  Dari   : Titik 0 (" << NAMA_KOTA[0] << ")\n"
+         << "  Tujuan : Titik " << tujuan << " (" << NAMA_KOTA[tujuan] << ")\n"
+         << "  Rute   : "; tampilJalur(jalur);
+    cout << "\n  Jarak  : " << dist[tujuan] << " km\n"
+         << "  Ongkos : " << dist[tujuan] << " km x " << formatRupiah(TARIF_PER_KM)
+         << " = " << formatRupiah((long long)dist[tujuan] * TARIF_PER_KM) << "\n";
+
+    string lagi = bacaBaris("\nTampilkan tabel ke semua kota? (y/n): ");
+    if (!lagi.empty() && (lagi[0] == 'y' || lagi[0] == 'Y')) {
+        garis();
+        cout << left << setw(8) << "Tujuan" << setw(8) << "Jarak" << setw(26) << "Rute"
+             << right << setw(14) << "Ongkos" << "\n";
+        garis();
+        for (int i = 1; i < JUMLAH_KOTA; i++) {
+            cout << left << setw(8) << i << setw(8) << (to_string(dist[i]) + " km")
+                 << setw(26) << jalurKeString(Graph::bangunJalur(parent, i))
+                 << right << setw(14) << formatRupiah((long long)dist[i] * TARIF_PER_KM) << "\n";
+        }
+        garis();
+    }
+}
+
+void menuMST() {
+    judul("7. JALUR DISTRIBUSI UTAMA (MINIMUM SPANNING TREE - KRUSKAL)");
+    int total = 0;
+    vector<Edge> mst = graf.kruskal(total);
+    garis();
+    cout << left << setw(6) << "No" << setw(18) << "Jalur" << right << setw(10) << "Jarak" << "\n";
+    garis();
+    int no = 1;
+    for (const Edge &e : mst) {
+        cout << left << setw(6) << no++ << setw(18) << (to_string(e.u) + " - " + to_string(e.v))
+             << right << setw(7) << e.w << " km\n";
+    }
+    garis();
+    cout << "  Jumlah jalur       : " << mst.size() << " (menghubungkan " << JUMLAH_KOTA << " kota)\n"
+         << "  Total jarak minimum: " << total << " km\n"
+         << "  Biaya operasional  : " << total << " km x " << formatRupiah(TARIF_PER_KM)
+         << " = " << formatRupiah((long long)total * TARIF_PER_KM) << "\n";
+}
