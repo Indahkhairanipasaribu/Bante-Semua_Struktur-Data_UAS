@@ -336,3 +336,33 @@ void menuMST() {
          << "  Biaya operasional  : " << total << " km x " << formatRupiah(TARIF_PER_KM)
          << " = " << formatRupiah((long long)total * TARIF_PER_KM) << "\n";
 }
+
+int main() {
+    inisialisasiData();
+    while (true) {
+        cout << "\n";
+        garis('=');
+        cout << "         FASTTRACK LOGISTICS - SISTEM LOGISTIK & EKSPEDISI\n";
+        garis('=');
+        cout << "  1. Urutkan daftar paket            (Sorting)\n"
+             << "  2. Cari paket berdasarkan ID       (Hash Table)\n"
+             << "  3. Cari nama / kategori / biaya    (Searching)\n"
+             << "  4. Manifest & riwayat transaksi    (Array & Hash)\n"
+             << "  5. Penelusuran jaringan cabang     (BFS & DFS)\n"
+             << "  6. Rute terpendek & ongkos kirim   (Dijkstra)\n"
+             << "  7. Jalur distribusi utama          (MST)\n"
+             << "  0. Keluar\n";
+        garis();
+        int pil = bacaInt("Pilih menu: ", 0, 7);
+        switch (pil) {
+            case 1: menuSorting(); break;
+            case 2: menuCariID(); break;
+            case 3: menuSearching(); break;
+            case 4: menuManifest(); break;
+            case 5: menuTraversal(); break;
+            case 6: menuShortestPath(); break;
+            case 7: menuMST(); break;
+            case 0: cout << "\nTerima kasih telah menggunakan FastTrack Logistics!\n"; return 0;
+        }
+    }
+}
