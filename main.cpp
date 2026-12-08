@@ -125,3 +125,44 @@ void menuSorting() {
     }
     tampilTabel(salinan);
 }
+
+void menuCariID() {
+    judul("2. CARI PAKET BERDASARKAN ID (HASH TABLE)");
+    int id = bacaInt("Masukkan ID Paket (mis. 101): ", 0, 999999);
+    string key = to_string(id);
+    Paket *p = hashPaket.find(key);
+    if (!p) { cout << "  Paket dengan ID " << id << " tidak ditemukan.\n"; return; }
+    cout << "\n  Paket ditemukan (bucket #" << hashPaket.bucketIndex(key) << ")\n";
+    garis();
+    cout << "  ID          : " << p->id << "\n"
+         << "  Nama Barang : " << p->nama << "\n"
+         << "  Kategori    : " << p->kategori << "\n"
+         << "  Biaya Dasar : " << formatRupiah(p->biaya) << "\n";
+    garis();
+}
+
+void menuSearching() {
+    judul("3. CARI PAKET (NAMA / KATEGORI / RENTANG BIAYA)");
+    cout << "  1. Cari nama barang   (Linear Search)\n"
+         << "  2. Cari kategori      (Linear Search)\n"
+         << "  3. Cari rentang biaya (Binary Search)\n"
+         << "  0. Kembali\n";
+    int pil = bacaInt("Pilih: ", 0, 3);
+    if (pil == 0) return;
+
+    if (pil == 1) {
+        string kw = bacaBaris("Kata kunci nama barang: ");
+        tampilTabel(linearSearchNama(daftarPaket, kw));
+    } else if (pil == 2) {
+        string kw = bacaBaris("Kategori (Elektronik/Dokumen/Pakaian/Makanan): ");
+        tampilTabel(linearSearchKategori(daftarPaket, kw));
+    } else {
+        long long mn = bacaLL("Biaya minimum (Rp): ");
+        long long mx = bacaLL("Biaya maksimum (Rp): ");
+        if (mn > mx) swap(mn, mx);
+        vector<Paket> terurut = daftarPaket;
+        mergeSort(terurut, [](const Paket &a, const Paket &b) { return a.biaya < b.biaya; });
+        cout << "\n  (Data diurutkan berdasarkan biaya, lalu Binary Search dijalankan)\n";
+        tampilTabel(binarySearchRentang(terurut, mn, mx));
+    }
+}
