@@ -218,3 +218,52 @@ void prosesPengiriman() {
     cout << "\n  Pengiriman berhasil diproses!\n";
     tampilTransaksi(t);
 }
+
+void menuManifest() {
+    while (true) {
+        judul("4. MANIFEST KURIR & RIWAYAT TRANSAKSI");
+        cout << "  1. Lihat daftar semua paket\n"
+             << "  2. Tambah paket ke manifest (by ID)\n"
+             << "  3. Hapus paket dari manifest (by ID)\n"
+             << "  4. Lihat manifest\n"
+             << "  5. Proses pengiriman\n"
+             << "  6. Lihat riwayat by ID Transaksi\n"
+             << "  7. Lihat semua ID transaksi\n"
+             << "  0. Kembali\n";
+        int pil = bacaInt("Pilih: ", 0, 7);
+        if (pil == 0) return;
+
+        if (pil == 1) {
+            tampilTabel(daftarPaket);
+        } else if (pil == 2) {
+            int id = bacaInt("ID Paket: ", 0, 999999);
+            Paket *p = hashPaket.find(to_string(id));
+            if (!p) cout << "  [!] Paket tidak ditemukan.\n";
+            else if (manifest.sudahAda(id)) cout << "  [!] Paket sudah ada di manifest.\n";
+            else if (manifest.penuh()) cout << "  [!] Manifest penuh (maks " << Manifest::KAPASITAS << " paket).\n";
+            else { manifest.tambah(*p); cout << "  Paket " << id << " (" << p->nama << ") ditambahkan.\n"; }
+        } else if (pil == 3) {
+            if (manifest.kosong()) { cout << "  Manifest kosong.\n"; continue; }
+            int id = bacaInt("ID Paket yang dihapus: ", 0, 999999);
+            if (manifest.hapus(id)) cout << "  Paket " << id << " dihapus dari manifest.\n";
+            else cout << "  [!] Paket tidak ada di manifest.\n";
+        } else if (pil == 4) {
+            tampilManifest();
+        } else if (pil == 5) {
+            prosesPengiriman();
+        } else if (pil == 6) {
+            string id = bacaBaris("ID Transaksi (mis. TRX-001): ");
+            for (char &c : id) c = (char)toupper((unsigned char)c);
+            Transaksi *t = hashTransaksi.find(id);
+            if (t) tampilTransaksi(*t);
+            else cout << "  [!] Transaksi " << id << " tidak ditemukan.\n";
+        } else if (pil == 7) {
+            if (urutanTransaksi.empty()) cout << "  Belum ada transaksi.\n";
+            else for (const string &id : urutanTransaksi) {
+                Transaksi *t = hashTransaksi.find(id);
+                cout << "  " << id << "  -> Titik " << t->tujuan << ", " << t->daftarPaket.size()
+                     << " paket, total " << formatRupiah(t->total) << "\n";
+            }
+        }
+    }
+}
